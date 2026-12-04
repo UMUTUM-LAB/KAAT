@@ -1,0 +1,63 @@
+# KAAT — Publication d'une version gratuite.
+# L'installateur est déposé en morceaux (moins de 100 Mo chacun) sur la branche « publication ».
+# Ce flux les rassemble, vérifie l'empreinte SHA-256, crée la version GitHub avec l'installateur,
+# puis supprime la branche « publication » : les binaires ne restent jamais dans l'historique du dépôt.
+# © METSIEM Eric Gabriel – 2026
+name: Publier une version de KAAT
+
+on:
+  push:
+    branches: [publication]
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la branche de publication
+        uses: actions/checkout@v4
+        with:
+          ref: publication
+
+      - name: Lire la fiche de publication
+        id: fiche
+        run: |
+          if [ ! -f publication/PUBLIER.txt ]; then
+            echo "Pas encore de fiche PUBLIER.txt : les morceaux arrivent, rien à publier." >> "$GITHUB_STEP_SUMMARY"
+            echo "pret=non" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          . publication/PUBLIER.txt
+          echo "pret=oui" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "fichier=$FICHIER" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA256" >> "$GITHUB_OUTPUT"
+
+      - name: Rassembler et vérifier l'installateur
+        if: steps.fiche.outputs.pret == 'oui'
+        run: |
+          cat publication/morceaux/"${{ steps.fiche.outputs.fichier }}".part* > "${{ steps.fiche.outputs.fichier }}"
+          echo "${{ steps.fiche.outputs.sha }}  ${{ steps.fiche.outputs.fichier }}" | sha256sum -c -
+          echo "${{ steps.fiche.outputs.sha }}  ${{ steps.fiche.outputs.fichier }}" > EMPREINTE-SHA256.txt
+          ls -la "${{ steps.fiche.outputs.fichier }}"
+
+      - name: Créer la version GitHub
+        if: steps.fiche.outputs.pret == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="v${{ steps.fiche.outputs.version }}"
+          gh release delete "$V" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$V" \
+            "${{ steps.fiche.outputs.fichier }}" \
+            EMPREINTE-SHA256.txt \
+            publication/LICENCE-KAAT.pdf \
+            --target main \
+            --title "KAAT ${{ steps.fiche.outputs.version }}" \
+            --notes-file publication/NOTES.md \
+            --latest
+
+      - name: Supprimer la branche de publication
+        if: steps.fiche.outputs.pret == 'oui'
+        run: git push origin --delete publication

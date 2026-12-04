@@ -1,21 +1,118 @@
-MIT License
+LICENCE D'UTILISATION KAAT
+Licence libre, gratuite et non commerciale — version 1.1 — 2026
+(version 1.1 : distribution officielle sur GitHub)
 
-Copyright (c) 2026 METSIEM ERIC GABRIEL
+© METSIEM Eric Gabriel – 2026. Tous droits réservés, sauf ceux accordés ci-dessous.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+PRÉAMBULE
+KAAT (« livre » en bassa'a) est un laboratoire virtuel de sciences, hors ligne, conçu pour
+les écoles d'Afrique. Son auteur, METSIEM Eric Gabriel, le met gratuitement à la disposition
+de tous. Il n'accepte pas que quiconque se l'approprie ou le vende. La présente licence dit
+ce que chacun peut faire avec KAAT, l'édition gratuite, et ce qui est interdit.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+ARTICLE 1 — DÉFINITIONS
+« Le Logiciel » : l'application KAAT dans son édition gratuite, ses programmes, son interface,
+ses moteurs de simulation, ses expériences (fichiers .kaat), ses paquets de savoir (fichiers
+.ksv), ses leçons, ses textes, ses images, ses logos, ses sons, son programme d'installation
+et sa documentation.
+« L'Auteur » : METSIEM Eric Gabriel, créateur et titulaire des droits du Logiciel.
+« L'Utilisateur » : toute personne, école, association ou administration qui utilise le Logiciel.
+« La source officielle » : la page des versions du dépôt GitHub
+https://github.com/UMUTUM-LAB/KAAT/releases, ou toute autre adresse annoncée par l'Auteur.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+ARTICLE 2 — CE QUI EST PERMIS (DROITS ACCORDÉS)
+L'Auteur accorde gratuitement à l'Utilisateur, pour le monde entier, le droit de :
+  a) télécharger le Logiciel depuis la source officielle, l'installer et l'utiliser sur
+     autant d'ordinateurs qu'il le souhaite, sans clé ni activation ;
+  b) l'utiliser en classe, à la maison, en formation, en projection devant un public ;
+  c) le copier et le distribuer GRATUITEMENT, en entier et sans modification
+     (par clé USB, disque, réseau local, lien vers la source officielle, etc.),
+     avec la présente licence ;
+  d) créer ses propres expériences avec l'Atelier de KAAT et les partager librement ;
+     ces créations restent la propriété de leur auteur ;
+  e) imprimer et exporter son carnet de laboratoire et ses résultats.
+
+ARTICLE 3 — CE QUI EST INTERDIT
+Sauf autorisation écrite et préalable de l'Auteur, il est interdit de :
+  a) vendre, louer ou faire payer le Logiciel ou l'un de ses éléments, seul ou intégré
+     dans une offre payante (ordinateur vendu « avec KAAT », formation payante présentant
+     KAAT comme un produit propre, abonnement, frais de téléchargement, etc.) ;
+  b) modifier le Logiciel ou son programme d'installation, le traduire, l'adapter ou en
+     tirer une œuvre dérivée, et distribuer une version modifiée ;
+  c) supprimer, masquer ou altérer les mentions de l'Auteur, le sceau KAAT, les signatures
+     numériques, les filigranes ou la présente licence ;
+  d) contourner les mesures de protection (chiffrement des paquets de savoir, signatures,
+     contrôle d'intégrité), décompiler ou désassembler le Logiciel, sauf dans les cas
+     expressément autorisés par la loi ;
+  e) extraire, copier ou republier le contenu des paquets de savoir en dehors de KAAT ;
+  f) présenter le Logiciel, ou une partie de celui-ci, comme son œuvre propre ou comme
+     celle d'une autre personne que l'Auteur ;
+  g) utiliser le nom, les logos ou l'identité visuelle de KAAT pour un autre produit ;
+  h) publier le Logiciel sur une autre plateforme de téléchargement en la présentant comme
+     une source officielle.
+
+ARTICLE 4 — CONDITIONS DE PARTAGE
+Toute copie ou diffusion doit :
+  - être gratuite ;
+  - être complète et non modifiée ;
+  - conserver la présente licence et la mention : « KAAT — © METSIEM Eric Gabriel – 2026 ».
+Pour être sûr d'avoir le Logiciel authentique, l'Utilisateur peut comparer l'empreinte
+SHA-256 du programme d'installation à celle publiée sur la source officielle.
+
+ARTICLE 5 — LE DÉPÔT GITHUB
+La publication du Logiciel sur GitHub ne le rend pas « open source ». Le dépôt public sert à
+présenter KAAT et à le télécharger. Les droits que les conditions d'utilisation de GitHub
+accordent aux utilisateurs de la plateforme (consulter le dépôt, le dupliquer sur GitHub)
+s'exercent dans le respect de la présente licence : ils n'autorisent ni la vente, ni la
+modification, ni la diffusion d'une version modifiée.
+
+ARTICLE 6 — MENTION OBLIGATOIRE DU CRÉATEUR
+Toute présentation publique, publication, affiche, vidéo ou document qui montre ou cite KAAT
+doit faire figurer la mention : « KAAT — © METSIEM Eric Gabriel – 2026 ».
+
+ARTICLE 7 — L'ÉDITION COMMERCIALE
+Une édition commerciale, KAAT & BNR, destinée aux établissements, est distribuée par BNR
+Company avec l'autorisation écrite de l'Auteur, sous sa propre licence. Elle ne retire rien
+à la présente licence : KAAT, l'édition gratuite, reste gratuit, sans clé ni activation, et
+aucune offre commerciale ne peut en limiter l'usage.
+
+ARTICLE 8 — CONTENUS DE TIERS
+Les polices Fraunces et Nunito sont distribuées sous licence SIL Open Font License 1.1.
+Electron et les composants libres utilisés restent soumis à leurs propres licences,
+jointes au Logiciel. La présente licence ne restreint pas les droits accordés par ces licences
+sur ces composants.
+Certaines données proviennent de tiers et restent soumises à leur propre licence, détaillée
+dans le fichier licence/tiers/DONNEES-TIERS.txt du Logiciel : en particulier, les textes de
+l'Égypte ancienne (hiéroglyphes, translittérations et traduction allemande) viennent du
+Thesaurus Linguae Aegyptiae (Académie des sciences de Berlin-Brandebourg) sous licence
+Creative Commons Attribution – Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0) ; leurs
+traductions française et anglaise, réalisées pour KAAT, sont diffusées sous la même licence.
+Cette exception ne s'étend pas au reste du Logiciel.
+
+ARTICLE 9 — DONNÉES PERSONNELLES
+Le Logiciel fonctionne sans Internet. Il ne collecte, ne transmet et ne vend aucune donnée :
+les informations des élèves restent sur l'ordinateur où il est installé.
+
+ARTICLE 10 — DURÉE ET PORTÉE
+La licence prend effet dès le téléchargement, la première installation ou la première
+utilisation du Logiciel. Elle est accordée pour toute la durée de protection des droits
+d'auteur, dans le monde entier. Toute violation de la licence y met fin automatiquement,
+sans préjudice des actions que l'Auteur pourrait engager.
+
+ARTICLE 11 — ABSENCE DE GARANTIE
+Le Logiciel est fourni « tel quel », sans garantie d'aucune sorte. Ses simulations sont des
+modèles pédagogiques simplifiés : elles ne remplacent ni un laboratoire réel pour des usages
+professionnels, ni l'avis d'un médecin, d'un ingénieur ou d'un spécialiste. L'Auteur ne pourra
+être tenu responsable d'un dommage résultant de l'utilisation du Logiciel.
+
+ARTICLE 12 — DROIT APPLICABLE
+La présente licence est régie par le droit camerounais, notamment la loi n° 2000/011 du
+19 décembre 2000 relative au droit d'auteur et aux droits voisins, et par les accords
+internationaux applicables. Tout litige sera porté devant les juridictions compétentes
+du Cameroun, après une tentative de règlement amiable.
+
+ARTICLE 13 — CONTACT ET AUTORISATIONS
+Toute demande d'autorisation (usage commercial, adaptation, partenariat) doit être adressée
+à l'Auteur, METSIEM Eric Gabriel : téléphone +237 620 917 821, courriel metsiemeric@proton.me.
+
+KAAT — © METSIEM Eric Gabriel – 2026
