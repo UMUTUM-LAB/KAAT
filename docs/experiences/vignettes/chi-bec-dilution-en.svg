@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a3b12"/><stop offset="1" stop-color="#1d1410"/></linearGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a0f26"/><stop offset="1" stop-color="#c4263f"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#f)"/>
+  <rect y="296" width="640" height="64" fill="#f4e8d2" opacity=".9"/><rect y="290" width="640" height="8" fill="#1b2a55"/>
+  <path d="M0 298 l15 -8 15 8" fill="#b5441b"/><path d="M30 298 l15 -8 15 8" fill="#e8b400"/><path d="M60 298 l15 -8 15 8" fill="#b5441b"/><path d="M90 298 l15 -8 15 8" fill="#e8b400"/><path d="M120 298 l15 -8 15 8" fill="#b5441b"/><path d="M150 298 l15 -8 15 8" fill="#e8b400"/><path d="M180 298 l15 -8 15 8" fill="#b5441b"/><path d="M210 298 l15 -8 15 8" fill="#e8b400"/><path d="M240 298 l15 -8 15 8" fill="#b5441b"/><path d="M270 298 l15 -8 15 8" fill="#e8b400"/><path d="M300 298 l15 -8 15 8" fill="#b5441b"/><path d="M330 298 l15 -8 15 8" fill="#e8b400"/><path d="M360 298 l15 -8 15 8" fill="#b5441b"/><path d="M390 298 l15 -8 15 8" fill="#e8b400"/><path d="M420 298 l15 -8 15 8" fill="#b5441b"/><path d="M450 298 l15 -8 15 8" fill="#e8b400"/><path d="M480 298 l15 -8 15 8" fill="#b5441b"/><path d="M510 298 l15 -8 15 8" fill="#e8b400"/><path d="M540 298 l15 -8 15 8" fill="#b5441b"/><path d="M570 298 l15 -8 15 8" fill="#e8b400"/><path d="M600 298 l15 -8 15 8" fill="#b5441b"/><path d="M630 298 l15 -8 15 8" fill="#e8b400"/>
+  <path d="M392 120 L392 284 Q392 296 404 296 L500 296 Q512 296 512 284 L512 120" fill="rgba(225,242,248,.35)" stroke="#d9eef5" stroke-width="5"/>
+  <path d="M396 196 L508 196 L508 284 Q508 292 500 292 L404 292 Q396 292 396 284 Z" fill="url(#l)" opacity=".92"/>
+  <path d="M386 120 L398 120" stroke="#d9eef5" stroke-width="5"/><line x1="487" y1="270" x2="505" y2="270" stroke="#fff" stroke-width="3"/><line x1="495" y1="236" x2="505" y2="236" stroke="#fff" stroke-width="3"/><line x1="487" y1="202" x2="505" y2="202" stroke="#fff" stroke-width="3"/><line x1="495" y1="168" x2="505" y2="168" stroke="#fff" stroke-width="3"/><line x1="487" y1="134" x2="505" y2="134" stroke="#fff" stroke-width="3"/>
+  <circle cx="440" cy="250" r="5" fill="#fff" opacity=".6"/><circle cx="465" cy="225" r="3.5" fill="#fff" opacity=".6"/><circle cx="430" cy="215" r="2.5" fill="#fff" opacity=".6"/>
+  <rect x="560" y="200" width="44" height="92" rx="6" fill="rgba(225,242,248,.4)" stroke="#d9eef5" stroke-width="3"/><rect x="574" y="186" width="16" height="16" fill="#b5441b"/>
+  <text x="34" y="84" font-family="Georgia, serif" font-weight="700" font-size="38" fill="#f4e8d2">Diluting bissap</text>
+  <text x="34" y="342" font-family="Segoe UI, sans-serif" font-weight="700" font-size="18" fill="#3a2819" letter-spacing="2">KAAT · CHEMISTRY</text>
+</svg>

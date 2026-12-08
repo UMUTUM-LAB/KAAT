@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><radialGradient id="h" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset=".38" stop-color="#fff4d6"/><stop offset=".4" stop-color="#3a302a"/><stop offset=".62" stop-color="#3a302a"/><stop offset=".64" stop-color="#fff4d6"/></linearGradient></defs>
+  <rect width="640" height="360" fill="#2a1512"/>
+  <path d="M370 170 L600 70 L600 290 Z" fill="#fff4d6" opacity=".08"/>
+  <path d="M470 150 L600 118 L600 202 L470 190 Z" fill="#000" opacity=".35"/>
+  <circle cx="370" cy="170" r="90" fill="url(#h)"/>
+  <circle cx="370" cy="170" r="12" fill="#fffbe8"/>
+  <line x1="370" y1="182" x2="370" y2="296" stroke="#6b5a4a" stroke-width="5"/>
+  <circle cx="470" cy="170" r="20" fill="#3e372e"/><path d="M470 150 A20 20 0 0 0 470 190 Z" fill="#f2ead8"/>
+  <line x1="470" y1="190" x2="470" y2="296" stroke="#6b5a4a" stroke-width="4"/>
+  <rect x="598" y="60" width="12" height="236" fill="url(#e)"/>
+  <rect y="296" width="640" height="64" fill="#7b5129"/><rect y="296" width="640" height="10" fill="#a8763f"/>
+  <text x="30" y="80" font-family="Georgia, serif" font-weight="700" font-size="36" fill="#f4e8d2">Le théâtre</text>
+  <text x="30" y="124" font-family="Georgia, serif" font-weight="700" font-size="36" fill="#f4e8d2">d’ombres du conte</text>
+  <text x="30" y="342" font-family="Segoe UI, sans-serif" font-weight="700" font-size="18" fill="#f4e8d2" letter-spacing="2">KAAT · PHYSIQUE</text>
+</svg>

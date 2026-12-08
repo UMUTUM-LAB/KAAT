@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3dd"/><stop offset="1" stop-color="#f1e2bd"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#c)"/><rect y="260" width="640" height="100" fill="#8a5a34"/>
+  <ellipse cx="120" cy="200" rx="80" ry="62" fill="#7d7a74"/>
+  <path d="M230 224 L205 262 H255 Z" fill="#5f5a52"/>
+  <path d="M110 250 L560 195" stroke="#7a4a24" stroke-width="14" stroke-linecap="round"/>
+  <g><circle cx="585" cy="135" r="13" fill="#5a3620"/><rect x="573" y="148" width="24" height="40" rx="8" fill="#1d6b3a"/><path d="M578 160 L558 192" stroke="#5a3620" stroke-width="6"/><path d="M580 188 L576 262 M592 188 L598 262" stroke="#5a3620" stroke-width="6"/></g>
+  <path d="M552 110 V175" stroke="#1b2a55" stroke-width="7"/><path d="M540 175 h24 l-12 16z" fill="#1b2a55"/>
+  <path d="M120 150 V110" stroke="#b3261e" stroke-width="7"/><path d="M108 110 h24 l-12 -16z" fill="#b3261e"/>
+  <text x="120" y="208" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="20" fill="#f4e8d2">150 kg</text>
+</svg>
