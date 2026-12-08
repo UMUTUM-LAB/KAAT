@@ -13,6 +13,8 @@
   <a href="https://github.com/UMUTUM-LAB/KAAT/releases/latest/download/KAAT-Installation-Windows.exe"><b>⬇️ Télécharger KAAT pour Windows</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/UMUTUM-LAB/KAAT/releases">Toutes les versions</a>
+  &nbsp;·&nbsp;
+  <a href="https://umutum-lab.github.io/KAAT/">📖 Documentation</a>
 </p>
 
 ---
@@ -54,6 +56,8 @@
 
 **Configuration nécessaire** : Windows 10 ou 11 (64 bits), 4 Go de mémoire vive, 3 Go d'espace disque. Internet n'est nécessaire que pour le téléchargement.
 
+📖 **[La documentation complète est en ligne](https://umutum-lab.github.io/KAAT/)** : prise en main, mode classe en réseau local, ajout de nouvelles expériences.
+
 ### Vérifier le fichier téléchargé
 
 Chaque version publie l'empreinte SHA-256 de l'installateur. Pour vérifier la vôtre, ouvrez PowerShell dans le dossier du fichier et tapez :
@@ -87,6 +91,7 @@ Une édition commerciale pour les établissements, **KAAT & BNR**, est distribu�
 
 - **Download**: [KAAT-Installation-Windows.exe](https://github.com/UMUTUM-LAB/KAAT/releases/latest/download/KAAT-Installation-Windows.exe) (Windows 10 or 11, 64-bit). No key, no activation.
 - If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
+- **Documentation**: [umutum-lab.github.io/KAAT](https://umutum-lab.github.io/KAAT/) (in French).
 - **Licence**: free to install, use and share at no cost, unmodified. Selling KAAT is forbidden. KAAT is not open source. See the [full licence](LICENSE) (in French).
 
 <p align="center"><sub>KAAT — © METSIEM Eric Gabriel – 2026</sub></p>

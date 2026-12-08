@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prise en main — KAAT</title>
+<meta name="description" content="Installer KAAT sur Windows, vérifier le fichier téléchargé, premier lancement et visite des espaces de l'application.">
+<link rel="icon" href="images/kaat-logo.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="bandeau"><div class="dedans">
+  <img src="images/kaat-logo.png" alt="">
+  <div><h1>KAAT — Le Livre du savoir</h1><p>Prise en main</p></div>
+</div></header><div class="kente"></div>
+<nav><div>
+  <a href="index.html">Accueil</a>
+  <a href="prise-en-main.html" aria-current="page">Prise en main</a>
+  <a href="mode-classe.html">Mode classe</a>
+  <a href="ajouter-des-experiences.html">Ajouter des expériences</a>
+  <a href="https://github.com/UMUTUM-LAB/KAAT/releases/latest">Télécharger</a>
+</div></nav>
+<main>
+<h2>Installer KAAT</h2>
+<ol>
+  <li><strong>Téléchargez</strong> <a href="https://github.com/UMUTUM-LAB/KAAT/releases/latest/download/KAAT-Installation-Windows.exe">KAAT-Installation-Windows.exe</a> (environ 190 Mo).</li>
+  <li><strong>Double-cliquez</strong> sur le fichier téléchargé.</li>
+  <li>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>. Ce message apparaît parce que le programme n'est pas signé par un certificat commercial payant.</li>
+  <li>Choisissez le dossier d'installation, puis cliquez sur <strong>Installer</strong>.</li>
+  <li>Lancez KAAT depuis le raccourci du Bureau ou du menu Démarrer.</li>
+</ol>
+<p><strong>Aucune clé, aucune activation, aucun compte.</strong> Au premier lancement, KAAT installe ses expériences et ses savoirs : comptez environ une minute.</p>
+
+<table>
+  <tr><th>Configuration nécessaire</th><th></th></tr>
+  <tr><td>Système</td><td>Windows 10 ou 11, 64 bits</td></tr>
+  <tr><td>Mémoire vive</td><td>4 Go</td></tr>
+  <tr><td>Espace disque</td><td>3 Go</td></tr>
+  <tr><td>Internet</td><td>Uniquement pour le téléchargement. Ensuite, plus jamais.</td></tr>
+</table>
+
+<h2>Vérifier le fichier téléchargé</h2>
+<p>Chaque version publie l'empreinte SHA-256 de l'installateur, dans le fichier <code>EMPREINTE-SHA256.txt</code>. Pour vérifier la vôtre, ouvrez PowerShell dans le dossier du fichier et tapez :</p>
+<pre><code>Get-FileHash .\KAAT-Installation-Windows.exe -Algorithm SHA256</code></pre>
+<p>Le résultat doit être identique à l'empreinte indiquée sur la page de la version.</p>
+<div class="encadre souci">
+  <h3>Une seule source officielle</h3>
+  <p>Ne téléchargez KAAT que depuis la <a href="https://github.com/UMUTUM-LAB/KAAT/releases">page des versions</a>. Un installateur venu d'ailleurs peut avoir été modifié ; l'empreinte est là pour vous permettre de le vérifier.</p>
+</div>
+
+<h2>Le premier lancement</h2>
+<p>KAAT s'ouvre sur <strong>la concession du savoir</strong> : une cour où chaque case mène à un espace. Au premier démarrage, choisissez la langue — français ou anglais — et le niveau de travail. Tout se change ensuite à tout moment.</p>
+<img class="vue" src="images/concession.jpg" alt="La concession du savoir, écran d'accueil de KAAT">
+
+<h3>Les espaces</h3>
+<table>
+  <tr><td><strong>La maternelle</strong></td><td>120 activités sans lecture. Kulu la tortue lit chaque consigne à voix haute : l'enfant n'a besoin de personne pour commencer.</td></tr>
+  <tr><td><strong>Le parcours</strong></td><td>L'année scolaire rangée leçon par leçon, de la SIL à la Terminale, avec les examens blancs du CEP, du BEPC, du Probatoire et du Bac, chronométrés et notés sur 20.</td></tr>
+  <tr><td><strong>Le Laboratoire</strong></td><td>Huit salles de travaux pratiques. On règle de vrais instruments, on relève des mesures, on trace, on ajuste un modèle. Les erreurs sont expliquées, et le travail est noté.</td></tr>
+  <tr><td><strong>Le Grand Livre</strong></td><td>292 articles illustrés : l'Égypte ancienne, les empires africains, le Cameroun, les savants.</td></tr>
+  <tr><td><strong>Les outils du savant</strong></td><td>Atelier de géométrie dynamique, calculateur 2D et 3D, carte du ciel et voyage dans la Voie lactée, atlas, corps humain, programmation Python.</td></tr>
+  <tr><td><strong>L'espace du maître</strong></td><td>Tableau de bord de la classe, séance du jour, fiches d'évaluation, bulletins, création d'activités. Voir <a href="mode-classe.html">Mode classe</a>.</td></tr>
+</table>
+
+<div class="encadre">
+  <h3>Rien ne sort de l'ordinateur</h3>
+  <p>KAAT ne se connecte à aucun service et n'envoie aucune donnée. Le travail des élèves reste sur la machine où il a été fait. Le mode classe, lui, ne circule que sur le réseau local de la salle.</p>
+</div>
+
+<h2>Partager KAAT</h2>
+<p>Vous pouvez copier l'installateur sur une clé USB et le donner à d'autres écoles ou familles, <strong>gratuitement et sans le modifier</strong>. Pour ajouter des expériences à une installation existante, voyez <a href="ajouter-des-experiences.html">Ajouter des expériences</a>.</p>
+<footer>
+  KAAT est gratuit et se partage librement, sans modification. Sa vente est interdite.<br>
+  © METSIEM Éric Gabriel – 2026 · Douala, Cameroun · <a href="mailto:metsiemeric@proton.me">metsiemeric@proton.me</a>
+</footer>
+</main></body></html>

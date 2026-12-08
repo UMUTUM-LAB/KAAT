@@ -1,0 +1,67 @@
+/* KAAT — documentation. © METSIEM Éric Gabriel – 2026 */
+:root{
+  --papier:#f6efe2; --encre:#24170f; --doux:#6b5b49; --trait:#d9c9ae;
+  --ocre:#b07d00; --feuille:#1d5c38; --brique:#8b3a2e; --carte:#fffaf1; --nuit:#1d2a21;
+  --rayon:12px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --papier:#16110c; --encre:#f3e6cc; --doux:#b5a894; --trait:#3a2f22; --carte:#1f1811; --ocre:#d9a21b; --feuille:#5aa87b; --brique:#d2735f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);
+  font:16px/1.68 "Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
+a{color:var(--ocre)}
+a:hover{color:var(--brique)}
+
+.bandeau{background:var(--nuit);color:#f3e6cc}
+.bandeau .dedans{max-width:860px;margin:0 auto;padding:22px 18px 16px;display:flex;gap:14px;align-items:center}
+.bandeau img{width:52px;height:52px;flex:0 0 auto}
+.bandeau h1{margin:0;font-size:1.32rem;letter-spacing:.2px}
+.bandeau p{margin:2px 0 0;color:#d8cdb6;font-size:.93rem}
+.kente{height:7px;background:repeating-linear-gradient(90deg,
+  #b07d00 0 26px,#1d5c38 26px 44px,#8b3a2e 44px 62px,#2b2118 62px 72px)}
+nav{background:var(--carte);border-bottom:1px solid var(--trait)}
+nav div{max-width:860px;margin:0 auto;padding:9px 18px;display:flex;gap:18px;flex-wrap:wrap;font-size:.94rem}
+nav a{text-decoration:none;color:var(--doux);font-weight:600}
+nav a:hover,nav a[aria-current="page"]{color:var(--ocre)}
+
+main{max-width:860px;margin:0 auto;padding:6px 18px 56px}
+h2{font-size:1.16rem;color:var(--feuille);margin:34px 0 10px;
+  border-bottom:1px solid var(--trait);padding-bottom:6px}
+h3{font-size:1.02rem;margin:22px 0 6px}
+p,li{max-width:72ch}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+code{background:rgba(0,0,0,.07);padding:1px 6px;border-radius:5px;font-size:.92em;
+  font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);
+  padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--trait);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--carte);font-weight:600}
+img.vue{width:100%;border-radius:var(--rayon);border:1px solid var(--trait);margin:14px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo img{width:100%;border-radius:var(--rayon);border:1px solid var(--trait)}
+@media (max-width:620px){.duo{grid-template-columns:1fr}}
+
+.encadre{background:var(--carte);border:1px solid var(--trait);border-left:5px solid var(--ocre);
+  border-radius:var(--rayon);padding:13px 16px;margin:18px 0}
+.encadre.sceau{border-left-color:var(--feuille)}
+.encadre.souci{border-left-color:var(--brique)}
+.encadre h3{margin:0 0 6px;font-size:1rem}
+.encadre > :last-child{margin-bottom:0}
+.bouton{display:inline-block;background:var(--feuille);color:#fff;text-decoration:none;
+  font-weight:700;padding:11px 20px;border-radius:999px;margin:6px 8px 6px 0}
+.bouton:hover{background:var(--ocre);color:#fff}
+footer{border-top:1px solid var(--trait);margin-top:40px;padding:16px 0 0;
+  font-size:.87rem;color:var(--doux)}
+@media print{
+  :root{--papier:#fff;--carte:#fff;--encre:#000;--doux:#444}
+  .bandeau{background:#fff;color:#000;border-bottom:2px solid #000}
+  .bandeau p{color:#333}
+  nav,.kente{display:none}
+  body{font-size:11.5pt} main{padding:0}
+  h2{page-break-after:avoid} .encadre{page-break-inside:avoid}
+}

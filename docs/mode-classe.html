@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mode classe — KAAT</title>
+<meta name="description" content="Relier les postes d'une salle sur le réseau local, suivre le travail des élèves en direct et évaluer avec KAAT.">
+<link rel="icon" href="images/kaat-logo.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="bandeau"><div class="dedans">
+  <img src="images/kaat-logo.png" alt="">
+  <div><h1>KAAT — Le Livre du savoir</h1><p>Mode classe</p></div>
+</div></header><div class="kente"></div>
+<nav><div>
+  <a href="index.html">Accueil</a>
+  <a href="prise-en-main.html">Prise en main</a>
+  <a href="mode-classe.html" aria-current="page">Mode classe</a>
+  <a href="ajouter-des-experiences.html">Ajouter des expériences</a>
+  <a href="https://github.com/UMUTUM-LAB/KAAT/releases/latest">Télécharger</a>
+</div></nav>
+<main>
+<p>Le mode classe relie les ordinateurs d'une même salle <strong>sur le réseau local</strong>, sans Internet. Le poste du maître voit le travail de chacun en direct ; les postes des élèves n'ont rien à installer de plus.</p>
+
+<h2>Démarrer une séance</h2>
+<ol>
+  <li>Sur le poste du maître, ouvrez <strong>l'espace du maître</strong>, puis <strong>Mode classe</strong>.</li>
+  <li>Cliquez sur <strong>Démarrer</strong>. KAAT affiche une ou plusieurs adresses du genre <code>http://192.168.1.12:8765</code>.</li>
+  <li>Sur chaque poste élève, ouvrez KAAT et entrez cette adresse — ou ouvrez-la dans un navigateur.</li>
+  <li>L'élève choisit son nom dans la liste. Si vous avez activé les codes, il tape en plus son code personnel.</li>
+</ol>
+<div class="encadre">
+  <h3>Le choix des codes se fait au démarrage</h3>
+  <p>Avec codes, chaque élève a le sien et personne ne peut se faire passer pour un autre. Sans codes, l'entrée est plus rapide — pratique en maternelle et au primaire. Pour changer d'avis, arrêtez puis redémarrez le mode classe.</p>
+</div>
+
+<h2>Pendant la séance</h2>
+<table>
+  <tr><td><strong>Tableau de bord</strong></td><td>Qui est connecté, où en est chacun, qui bloque. Les réponses arrivent au fur et à mesure.</td></tr>
+  <tr><td><strong>Séance du jour</strong></td><td>Envoyez la même activité à toute la classe d'un clic, ou laissez chacun à son rythme.</td></tr>
+  <tr><td><strong>Fiches d'évaluation</strong></td><td>Composez une fiche, diffusez-la, récupérez les copies. L'aperçu est immédiat.</td></tr>
+  <tr><td><strong>Bulletins</strong></td><td>Les notes se rassemblent par élève et par période, prêtes à imprimer.</td></tr>
+</table>
+<img class="vue" src="images/maitre.jpg" alt="L'espace du maître pendant une séance">
+
+<h2>Si le réseau ne suit pas</h2>
+<p>KAAT contient un <strong>diagnostic du réseau</strong> : il vérifie que les postes se voient, et propose de corriger lui-même la règle de pare-feu qui bloque. Quelques points à vérifier avant d'appeler à l'aide :</p>
+<ul>
+  <li>Tous les ordinateurs doivent être sur <strong>le même réseau</strong> : même routeur, ou même point d'accès Wi-Fi. Un partage de connexion depuis un téléphone fait très bien l'affaire, même sans forfait de données.</li>
+  <li>Sous Windows, à la première séance, autorisez KAAT sur les <strong>réseaux privés</strong> quand le pare-feu le demande.</li>
+  <li>Si l'adresse ne répond pas, essayez les autres adresses proposées : un ordinateur en a souvent plusieurs, une par carte réseau.</li>
+</ul>
+
+<h2>Donner les expériences aux autres postes</h2>
+<p>Pendant que le mode classe tourne, le poste du maître peut aussi <strong>distribuer ses expériences</strong> aux autres ordinateurs de la salle. Le panneau affiche une seconde adresse, terminée par <code>/partage</code> : ouverte dans un navigateur depuis un autre poste, elle permet d'y télécharger les expériences, une par une ou par niveau entier.</p>
+<p>C'est de la lecture seule : l'autre poste prend des fichiers, rien ne s'installe à distance et rien n'est modifié chez vous. La marche à suivre complète est sur la page <a href="ajouter-des-experiences.html">Ajouter des expériences</a>.</p>
+
+<div class="encadre sceau">
+  <h3>Ce qui circule, et ce qui ne circule pas</h3>
+  <p>Le mode classe ne sort jamais du réseau local. Aucune donnée d'élève ne part sur Internet, et KAAT ne contacte aucun service. En fin de séance, arrêtez le mode classe : le poste du maître cesse aussitôt de répondre.</p>
+</div>
+<footer>
+  KAAT est gratuit et se partage librement, sans modification. Sa vente est interdite.<br>
+  © METSIEM Éric Gabriel – 2026 · Douala, Cameroun · <a href="mailto:metsiemeric@proton.me">metsiemeric@proton.me</a>
+</footer>
+</main></body></html>
