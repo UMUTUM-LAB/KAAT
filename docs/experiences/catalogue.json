@@ -1,7 +1,7 @@
 {
  "format": "kaat-catalogue-1",
  "projet": "KAAT",
- "publie_le": "2026-12-08T17:16:09.702Z",
+ "publie_le": "2026-12-08T17:21:34.811Z",
  "niveaux": {
   "J1": {
    "fr": "Petite section",
@@ -16450,7 +16450,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-J1.zip",
    "experiences": 40,
    "octets": 28643733,
-   "sha256": "9e080bc77dc21091d900c6a80fb4f682ae48942fd12a68a5ed6f94a8a255c17e"
+   "sha256": "55cb7f09dc82fe7cd75bdd7c5c1270c0833dcf1c9286683099d3103830c55c0d"
   },
   {
    "nom": "niveau-J2",
@@ -16461,7 +16461,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-J2.zip",
    "experiences": 40,
    "octets": 29016820,
-   "sha256": "65ce77eca1c9b2c04ecd22fd71cfe278c1a1ea32bf6108a06158549bfe47da64"
+   "sha256": "6d237283e7262fc8cbb54f6738b44429e034aa0da12b091b8f628bca264e770c"
   },
   {
    "nom": "niveau-J3",
@@ -16472,7 +16472,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-J3.zip",
    "experiences": 40,
    "octets": 30142542,
-   "sha256": "771753923d75601c08935e8a46d2fdd51c968a2ffc89a01ab433ad7bdaa6d724"
+   "sha256": "e66926e2f25ff313b7c835d5fa6c995ecfb4ef20fcfd33c07f55c0f91b3cc413"
   },
   {
    "nom": "niveau-P1",
@@ -16483,7 +16483,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-P1.zip",
    "experiences": 50,
    "octets": 42855772,
-   "sha256": "d633e5df5b3e1e439572c2fdc83654776af06dcff0677b34f04001e6516b555e"
+   "sha256": "d49945a5b7006c8e808eecd998e3b56a185050be2031e9732de4ada07296f314"
   },
   {
    "nom": "niveau-P2",
@@ -16494,7 +16494,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-P2.zip",
    "experiences": 50,
    "octets": 45597270,
-   "sha256": "9981d667a82e041526299989c0eba1a9e8153e3e0ab25168459759208db0fa30"
+   "sha256": "7345d99adadaaee1fe8c1d4cadbf924d8082f80ae63dea3e48c013a10b923059"
   },
   {
    "nom": "niveau-P3",
@@ -16505,7 +16505,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-P3.zip",
    "experiences": 51,
    "octets": 49063015,
-   "sha256": "cc3947ab599bc6608eddd9687d623bb1a91a73ab7eefc74fa4c3b7470a079bc4"
+   "sha256": "54db59efa9c556899d5d98e344c753857016f902208ee25909490831d7c34773"
   },
   {
    "nom": "niveau-P4",
@@ -16516,7 +16516,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-P4.zip",
    "experiences": 53,
    "octets": 46180652,
-   "sha256": "0dd02413f07ce86789cc9305dcd32819c3714d046e905ee7de3e0524f87e9a17"
+   "sha256": "f52536337db11c1f81528bcb5f56c01b3e612f1cd99b73c0d55860e69eb2d7be"
   },
   {
    "nom": "niveau-P5",
@@ -16527,7 +16527,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-P5.zip",
    "experiences": 107,
    "octets": 50941210,
-   "sha256": "d5f71e19fefd2fc4adad7aba3795200ef47a249a2d627f3c16760df0aa4edd1c"
+   "sha256": "53e136baeaa08ed8b17d2067ec4848934fdddbcafa2cde5506e7d84e20d4364e"
   },
   {
    "nom": "niveau-P6",
@@ -16538,7 +16538,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-P6.zip",
    "experiences": 170,
    "octets": 62720417,
-   "sha256": "293771265208640ae9cb9f6752cdbd6e4212f34b770bb3a177ba9e1cda1ea043"
+   "sha256": "4444db5835403eb6104fc8cfa744aac3b2466b9081708118d1943fdd433039cd"
   },
   {
    "nom": "niveau-S1",
@@ -16549,7 +16549,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-S1.zip",
    "experiences": 141,
    "octets": 13849689,
-   "sha256": "035e40307ccf4a7db9047e6085911e21be0028072f934f5c710df6592df21934"
+   "sha256": "3058b5bff53af2a2826ed8cd5da777dedb94a16a043001d701b85a7befa17cfd"
   },
   {
    "nom": "niveau-S2",
@@ -16560,7 +16560,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-S2.zip",
    "experiences": 63,
    "octets": 6164490,
-   "sha256": "f203221f0935b59188ec36609e37bf7e2083976485718e4aa2666484045e3f4f"
+   "sha256": "e9e55511892eb043137a0c4dc2624f2d205c512b0884061f649a9924f8cafe47"
   },
   {
    "nom": "niveau-S3",
@@ -16571,7 +16571,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-S3.zip",
    "experiences": 21,
    "octets": 1944724,
-   "sha256": "2cfac2ae8ad660ef7d91e9c4df3df90d2bf1b9532f1497516602451fcf499176"
+   "sha256": "345d45cb6162bfd290d8eeacdae1759d53331759e0935993b3e3303e3e1218bf"
   },
   {
    "nom": "niveau-S4",
@@ -16582,7 +16582,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-S4.zip",
    "experiences": 21,
    "octets": 1847097,
-   "sha256": "c0d5c6da98c19149404ea7a974379fc16a017f26e6f2bd589bfd579bb6c2eed9"
+   "sha256": "21ed35d9e0bdf379e58d5e3f9fff9d1e3e6af496bf2a3a22f80fe5dc2ce32e90"
   },
   {
    "nom": "niveau-S5",
@@ -16593,7 +16593,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-S5.zip",
    "experiences": 17,
    "octets": 1555971,
-   "sha256": "2f3edfa1dd85fc223eebd262c934c5b12f7420e1ac4e454cd6f2fac83752c026"
+   "sha256": "a0bb74d77d1e37378731a7850c40477835a931310b9a8b52bae5b4de9ba3a628"
   },
   {
    "nom": "niveau-S6",
@@ -16604,7 +16604,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-S6.zip",
    "experiences": 13,
    "octets": 1238224,
-   "sha256": "56ebbda3004a80f517c5e99f608383bffd6e6837b3032d350f5d623cf2ff4497"
+   "sha256": "5588deacac663199ca9b200a3572c5beb3f278f66ef0cafb0979a4a586240b2b"
   },
   {
    "nom": "niveau-S7",
@@ -16615,7 +16615,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-S7.zip",
    "experiences": 15,
    "octets": 1346015,
-   "sha256": "ebce00bbe310b9810a9aa9d3ecc7e4fe3bb396805f7a44862b1222ad577a4673"
+   "sha256": "9b6cfec8dc71231ee0e2f1b6a4e3d7c556da2a574634ba4b9c10902e5d16a752"
   },
   {
    "nom": "niveau-U1",
@@ -16626,7 +16626,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-U1.zip",
    "experiences": 12,
    "octets": 1133142,
-   "sha256": "d4be7332d46acd41558818f4e2b2f847779158a4b0fbe230a4ccf565b085e0f4"
+   "sha256": "a481f7344cd225019f8c0fecd79a9b2ff58b8daabc8330580c7b5a2b665905ab"
   },
   {
    "nom": "niveau-U2",
@@ -16637,7 +16637,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-U2.zip",
    "experiences": 24,
    "octets": 2258160,
-   "sha256": "5a172759447fec2529375209ee110e5b367087d046f3bd152204c28a0d336e56"
+   "sha256": "e7edf43053cc4a1354b6cd068c0a238f81e746c700afa40d6da33fc249ef68ee"
   },
   {
    "nom": "niveau-U3",
@@ -16648,7 +16648,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-U3.zip",
    "experiences": 24,
    "octets": 2252258,
-   "sha256": "7da2ff609a3fb906e2bc888425f1f5804085fe997e9b7d5e69ab54825d135107"
+   "sha256": "006117d9b2ec3af823a6b6c4f8bacd3ef1e8f1f7890798f8ce40aab16fc1a72c"
   },
   {
    "nom": "niveau-U4",
@@ -16659,7 +16659,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-U4.zip",
    "experiences": 12,
    "octets": 1132279,
-   "sha256": "08ad77b188088d629a0f988c4b5e45b1add1a49414b37a3b7c92a3cfbcf02397"
+   "sha256": "7b6a1e71e2f77e8d7a67f847b7d84d0249641f602a58a6a507b5d7539c41bd08"
   },
   {
    "nom": "niveau-U5",
@@ -16670,7 +16670,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-U5.zip",
    "experiences": 12,
    "octets": 1135815,
-   "sha256": "60c7f5fce3d13701a573b83526c37296f1bf6a5cccb5666dad9c954afbd418dd"
+   "sha256": "bf3727e1f2e858d286b0cc1230adf335f10cb958f3139af1c5d4fae6b72b778b"
   },
   {
    "nom": "niveau-U6",
@@ -16681,7 +16681,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/niveau-U6.zip",
    "experiences": 36,
    "octets": 3412273,
-   "sha256": "75461c57286806a9ceebcd96bc3b9e3aab9eb9063ca5f8fd4074c97691ff7e78"
+   "sha256": "1bfcb3fa93b56fcfe29be73288dca70c47dba832fe9a4b22d8abf8d86474adda"
   },
   {
    "nom": "discipline-arts",
@@ -16692,7 +16692,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-arts.zip",
    "experiences": 4,
    "octets": 2504168,
-   "sha256": "722b7865eb9cd690bc1a34f30b8053c26d960b554acf2034b2ebe00de1b02056"
+   "sha256": "51530c05bf1d644833fde258237c89b0a53cb9c1b6f8823d2978549ae31221f8"
   },
   {
    "nom": "discipline-astronomie",
@@ -16703,7 +16703,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-astronomie.zip",
    "experiences": 18,
    "octets": 3294136,
-   "sha256": "e0bf3dd0b72395770ebb4a61724b3ea1d03183e28ac9039df0cc4a0d5d638d01"
+   "sha256": "dc7f1ab04ba9b5e69199c364ad75f1ee79a20609b35ce6d27726657c8e64648f"
   },
   {
    "nom": "discipline-autre",
@@ -16714,7 +16714,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-autre.zip",
    "experiences": 23,
    "octets": 16092979,
-   "sha256": "68eaa9a0d297c57079f72e56135a47fa0c8a26c4d5bc6b514cbfffb6137f8efc"
+   "sha256": "81fe9bb3e2800e4cc85e170930121f809683fe8acfefbc3b411703ea5a1fb4cb"
   },
   {
    "nom": "discipline-biologie",
@@ -16725,7 +16725,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-biologie.zip",
    "experiences": 110,
    "octets": 58055617,
-   "sha256": "7bd7d389685bd32716073553f0e727810a525db83d48ecbc3be4aa3169a3ce10"
+   "sha256": "07178675af4cfc131872389d67941f05b6b26891f69684ab7a795b0ac41f3660"
   },
   {
    "nom": "discipline-chimie",
@@ -16736,7 +16736,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-chimie.zip",
    "experiences": 54,
    "octets": 9682035,
-   "sha256": "10302155f891f38b19693b49612c83d701740f4a6b9ee1f9b9483eb194a2dda9"
+   "sha256": "92fe42731bea1c402ba1f21da80a951c20611afbe10b90b11910da280b4631cf"
   },
   {
    "nom": "discipline-communication",
@@ -16747,7 +16747,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-communication.zip",
    "experiences": 1,
    "octets": 81850,
-   "sha256": "22262b5c1381882990b8ae5281f6bdbd38b17185f953c95b519e4d3545750acf"
+   "sha256": "069ca651bb2ea467c961562fe13b6956d7378cdc77de0354d27a553bf32f564c"
   },
   {
    "nom": "discipline-design",
@@ -16758,7 +16758,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-design.zip",
    "experiences": 1,
    "octets": 79795,
-   "sha256": "4dd91a6fb98613fec0887a6d2d3c77aa6a2e5638da12eeb5687e1ff375a9208c"
+   "sha256": "8ca9327c34820bc866571e9b229906273e20bd0031dc6cf01952225900102e43"
   },
   {
    "nom": "discipline-electronique",
@@ -16769,7 +16769,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-electronique.zip",
    "experiences": 9,
    "octets": 852026,
-   "sha256": "e1ed8fc58f1017f525cdc80ed11494900b2baca891f661066ab0490356868c10"
+   "sha256": "c75eaffbe8a82406444f5ef02df9cad588b0a3c9cff94d6090bb90ceabd591d0"
   },
   {
    "nom": "discipline-environnement",
@@ -16780,7 +16780,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-environnement.zip",
    "experiences": 11,
    "octets": 9475285,
-   "sha256": "123922b7d01f5f79bf5e9cafbc28c83dcf915e683e04d1f4559bc322114f24fe"
+   "sha256": "5ff67a657de911d8dbfb16d881ed8b8b225eb147f9f83f686c66d296a5ad26d7"
   },
   {
    "nom": "discipline-geographie",
@@ -16791,7 +16791,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-geographie.zip",
    "experiences": 40,
    "octets": 27087584,
-   "sha256": "739834b45dcbc88986a63837c926758201c66c8e9d00a85ef15fe4d807d47263"
+   "sha256": "9e12cc367c7b981c91f7e9942f639955dfe2bb9b87cc0a4f88d3c486550ce1b6"
   },
   {
    "nom": "discipline-geologie",
@@ -16802,7 +16802,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-geologie.zip",
    "experiences": 1,
    "octets": 782476,
-   "sha256": "39ab8363fb9ef0926fde43006b04d2b22ecd336157156bd0789e558507b61eaa"
+   "sha256": "d5e4197b725c03e3f4c1285d3192359a6337042135a1f0786ab8a501c17d23fb"
   },
   {
    "nom": "discipline-histoire",
@@ -16813,7 +16813,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-histoire.zip",
    "experiences": 15,
    "octets": 13255398,
-   "sha256": "ea042819a82edc899deae1bf9da1a34f94f9c0871af691199bb1770a6e056d0b"
+   "sha256": "9d2bc3f5f5e11993fe6cbc09ba15379fcdabd4c9e0ff97dcac2298f5c4586736"
   },
   {
    "nom": "discipline-informatique",
@@ -16824,7 +16824,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-informatique.zip",
    "experiences": 32,
    "octets": 8768356,
-   "sha256": "ce23f7c62d2f6026650ec0dcbde3899fd6c7b43ddcac7b8907431894be03a02f"
+   "sha256": "160066f9d8b44a5989cfc31136484a52c27eb408bab662e11e83ff0109914617"
   },
   {
    "nom": "discipline-langues",
@@ -16835,7 +16835,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-langues.zip",
    "experiences": 24,
    "octets": 23032187,
-   "sha256": "bd4211a6002eac5a21e84353aa8e96b292bf41a33a9bedee8c45297e4eb62877"
+   "sha256": "c7f393f17b1b0129f003529655c0934767a97c01b3a1ef91e80cbdf5df63f418"
   },
   {
    "nom": "discipline-litterature",
@@ -16846,7 +16846,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-litterature.zip",
    "experiences": 1,
    "octets": 82548,
-   "sha256": "2c3e7b6f63c94133bd2af9c39f540ff2ef6d268dc5a474d850cc9e19f6355111"
+   "sha256": "51e7033833d9c251cf105f87d05976a44e5a40b882662623bc88599eacd188e0"
   },
   {
    "nom": "discipline-mathematiques",
@@ -16857,7 +16857,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-mathematiques.zip",
    "experiences": 220,
    "octets": 176016142,
-   "sha256": "1c8a672946e7e64b61884b6b9f4964be83a97f7c6b10f981b02a7309b8093902"
+   "sha256": "5ef3d4edd2255081e7cb67ef02bd80994130d472432518621af48c995e0b0ec4"
   },
   {
    "nom": "discipline-meteorologie",
@@ -16868,7 +16868,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-meteorologie.zip",
    "experiences": 6,
    "octets": 4655331,
-   "sha256": "957b1a3583051891f1b8c24c10e469f67b7c8226314a6ed3df13156a3d5525ac"
+   "sha256": "9667625e3d4e64c2b87d80fab790b046ff7dad10fe4c2220b35e1263fbb9be22"
   },
   {
    "nom": "discipline-musique",
@@ -16879,7 +16879,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-musique.zip",
    "experiences": 10,
    "octets": 8026661,
-   "sha256": "b8704cf0dbf263f43bd6ca79c92881bc7635a77602c9a22c8702e8c391dc0d5f"
+   "sha256": "be6821494257abd82d01c04adcfc5ddd7aa34569c2c539183676b29a9d090e96"
   },
   {
    "nom": "discipline-physique",
@@ -16890,7 +16890,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-physique.zip",
    "experiences": 103,
    "octets": 30346317,
-   "sha256": "696a967fd1f08aaf4f19ad89473f516efef7384de354b95cd0e10a9fe00210ec"
+   "sha256": "c5d866914331a1e24ef5c659be755f61cb4464008b498de8b59f184bb0547bef"
   },
   {
    "nom": "discipline-technologie",
@@ -16901,7 +16901,7 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/discipline-technologie.zip",
    "experiences": 10,
    "octets": 1635683,
-   "sha256": "9bd8399156de90ccec5bcb267690a0eba548ecee66cce8b5f71051415ad52228"
+   "sha256": "ebfa71a884faad8bc0401679f3d894882753cba3abb5bbab5ce75f4db9083f6d"
   },
   {
    "nom": "tout",
@@ -16912,12 +16912,12 @@
    "fichier": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences/tout.zip",
    "experiences": 693,
    "octets": 393806156,
-   "sha256": "8d000482bc7367f015d623f534a287111631912f36701b98fd2aca0049e3cd51"
+   "sha256": "9f2f2424131586106cea6c76b16b20b380222e39a69f530262f489c3a3a2cdcf"
   }
  ],
  "signature": {
   "format": "kaat-signature-1",
-  "signature": "D/H+h3SHI0Ko+xOtzDG4QZRPQR+CJPliZp1vSOOrbpLuV21bVpNWG1H1RIsslwf/chcCJxrz3YUnn2rGBKk8Dg=="
+  "signature": "fdDYIvM91AdCf67TgxtHevEsLrbwVzf2onmzyNvGSu266pLT5mmMajPk8VBtmqNOiukZVfjXZxWqWnsG/ZXBCg=="
  },
  "base": "https://github.com/UMUTUM-LAB/KAAT/releases/download/experiences"
 }
