@@ -75,6 +75,14 @@ jobs:
         working-directory: mobile
         run: npx cap add android && npx cap sync android
 
+      - name: Poser l'icône et l'écran de démarrage de KAAT
+        working-directory: mobile
+        run: |
+          npx @capacitor/assets generate --android \
+            --iconBackgroundColor '#1d1410' --iconBackgroundColorDark '#1d1410' \
+            --splashBackgroundColor '#f6efe2' --splashBackgroundColorDark '#1d1410'
+          echo "Icônes posées : $(find android/app/src/main/res -name 'ic_launcher*' | wc -l) fichiers" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Déclarer KAAT comme ouvreur des fichiers .kaat
         working-directory: mobile
         run: |
