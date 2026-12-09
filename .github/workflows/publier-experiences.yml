@@ -78,15 +78,13 @@ jobs:
           cd paquets && sha256sum *.kaat > ../EMPREINTES-PAQUETS.txt && cd ..
           cd lots && sha256sum *.zip > ../EMPREINTES-LOTS.txt && cd ..
 
-      - name: Publier la version « experiences »
+      - name: Préparer la version « experiences »
         uses: softprops/action-gh-release@v2
         with:
           tag_name: experiences
           target_commitish: main
           name: Expériences KAAT
           files: |
-            paquets/*.kaat
-            lots/*.zip
             EMPREINTES-PAQUETS.txt
             EMPREINTES-LOTS.txt
           body: |
@@ -103,6 +101,34 @@ jobs:
             pour les prendre directement, ou « Depuis un fichier » pour un paquet déjà reçu.
 
             Les empreintes SHA-256 de tous les fichiers sont jointes à cette version.
+
+      - name: Envoyer les paquets, par salves
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub refuse plusieurs centaines d'envois d'affilée (limite de cadence secondaire).
+          # On avance donc par salves espacées, et on retente une salve qui échoue.
+          envoyer() {
+            for essai in 1 2 3 4 5; do
+              if gh release upload experiences "$@" --clobber; then return 0; fi
+              echo "  salve refusée, nouvelle tentative dans $((essai * 30)) s"
+              sleep $((essai * 30))
+            done
+            echo "::error::Une salve n'est pas passée après cinq tentatives."
+            return 1
+          }
+          n=0; salve=()
+          for f in lots/*.zip paquets/*.kaat; do
+            salve+=("$f"); n=$((n + 1))
+            if [ ${#salve[@]} -ge 25 ]; then
+              envoyer "${salve[@]}" || exit 1
+              echo "  $n fichiers envoyés"
+              salve=(); sleep 20
+            fi
+          done
+          [ ${#salve[@]} -gt 0 ] && { envoyer "${salve[@]}" || exit 1; }
+          total=$(gh release view experiences --json assets --jq '.assets | length')
+          echo "Version « experiences » : $total fichiers joints." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Effacer la branche paquets
         if: ${{ success() && github.event.inputs.effacer != 'false' }}
