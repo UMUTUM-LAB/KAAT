@@ -1,0 +1,111 @@
+# KAAT — Publication du catalogue des expériences.
+#
+# Les paquets .kaat arrivent découpés en morceaux de 90 Mo sur la branche « paquets » :
+# ce flux les rassemble, vérifie l'empreinte de l'ensemble, reconstruit les lots par niveau
+# et par matière à partir du catalogue déjà publié, crée la version « experiences »,
+# puis efface la branche. Les binaires ne restent jamais dans l'historique du dépôt.
+#
+# L'étiquette « experiences » est fixe : les liens de la page de téléchargement et ceux de
+# l'application Android pointent dessus et ne changent jamais.
+#
+# © METSIEM Éric Gabriel – 2026
+name: Publier les expériences
+
+on:
+  workflow_dispatch:
+    inputs:
+      effacer:
+        description: "Effacer la branche paquets après la publication"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le catalogue publié
+        uses: actions/checkout@v4
+
+      - name: Récupérer les morceaux
+        uses: actions/checkout@v4
+        with: { ref: paquets, path: morceaux }
+
+      - name: Rassembler et vérifier
+        run: |
+          mkdir -p paquets
+          cat morceaux/paquets/paquets.tar.part* > paquets.tar
+          sha256sum -c morceaux/paquets/EMPREINTE.txt
+          tar xf paquets.tar -C paquets
+          rm -f paquets.tar
+          echo "Paquets : $(ls paquets/*.kaat | wc -l), $(du -sh paquets | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Construire les lots par niveau et par matière
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, zipfile, collections
+          cat = json.loads(pathlib.Path('docs/experiences/catalogue.json').read_text(encoding='utf-8'))
+          src = pathlib.Path('paquets')
+          out = pathlib.Path('lots'); out.mkdir(exist_ok=True)
+
+          # Le catalogue dit à quel niveau et à quelle matière appartient chaque expérience.
+          niveaux, matieres = collections.defaultdict(list), collections.defaultdict(list)
+          for e in cat['experiences']:
+              f = src / (e['id'] + '.kaat')
+              if not f.exists():
+                  print('absent du lot :', e['id']); continue
+              for n in e.get('niveaux', []):
+                  niveaux[n].append(f)
+              if e.get('discipline'):
+                  matieres[e['discipline']].append(f)
+
+          def lot(nom, fichiers):
+              # Les .kaat sont déjà compressés : on les range sans recompresser.
+              with zipfile.ZipFile(out / (nom + '.zip'), 'w', zipfile.ZIP_STORED) as z:
+                  for f in sorted(set(fichiers)):
+                      z.write(f, f.name)
+
+          for n, f in niveaux.items():  lot('niveau-' + n, f)
+          for m, f in matieres.items(): lot('discipline-' + m, f)
+          print(len(niveaux), 'lots de niveau,', len(matieres), 'lots de matière')
+          PY
+          echo "Lots : $(ls lots/*.zip | wc -l), $(du -sh lots | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Empreintes
+        run: |
+          cd paquets && sha256sum *.kaat > ../EMPREINTES-PAQUETS.txt && cd ..
+          cd lots && sha256sum *.zip > ../EMPREINTES-LOTS.txt && cd ..
+
+      - name: Publier la version « experiences »
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: experiences
+          target_commitish: main
+          name: Expériences KAAT
+          files: |
+            paquets/*.kaat
+            lots/*.zip
+            EMPREINTES-PAQUETS.txt
+            EMPREINTES-LOTS.txt
+          body: |
+            Catalogue des expériences du laboratoire KAAT.
+
+            **Page de téléchargement :** https://umutum-lab.github.io/KAAT/experiences/
+
+            Chaque paquet `.kaat` porte un sceau numérique, vérifié par KAAT à l'installation :
+            un paquet modifié, même d'un seul octet, est refusé. Les `.zip` rassemblent un
+            niveau ou une matière entière.
+
+            **Installation** — sur ordinateur, glissez le fichier dans la fenêtre de KAAT ou
+            double-cliquez dessus. Sur tablette Android, Le Grenier → « Catalogue en ligne »
+            pour les prendre directement, ou « Depuis un fichier » pour un paquet déjà reçu.
+
+            Les empreintes SHA-256 de tous les fichiers sont jointes à cette version.
+
+      - name: Effacer la branche paquets
+        if: ${{ success() && github.event.inputs.effacer != 'false' }}
+        run: |
+          git -C morceaux push origin --delete paquets
+          echo "Branche « paquets » effacée." >> "$GITHUB_STEP_SUMMARY"
