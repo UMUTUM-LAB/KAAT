@@ -126,6 +126,27 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: KAAT-android, path: sortie/, retention-days: 30 }
 
+      - name: Publier l'APK en version téléchargeable
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-essai
+          target_commitish: main
+          name: KAAT pour Android — essai
+          prerelease: true
+          files: sortie/*
+          body: |
+            KAAT pour tablette Android — **version d'essai**.
+
+            Installation : téléchargez l'APK, ouvrez-le, autorisez l'installation depuis cette
+            source. Les expériences s'ajoutent ensuite en fichiers `.kaat`, par partage ou par
+            clé USB.
+
+            Cette version est signée avec une clé d'essai : elle s'installe parfaitement, mais
+            une version future signée autrement ne pourra pas se poser par-dessus — il faudra
+            désinstaller puis réinstaller. Le Grand Livre n'y figure pas encore.
+
+            Vérifiez le fichier téléchargé avec EMPREINTE-SHA256.txt.
+
       - name: Effacer la branche android
         if: ${{ success() && github.event.inputs.effacer != 'false' }}
         run: |
