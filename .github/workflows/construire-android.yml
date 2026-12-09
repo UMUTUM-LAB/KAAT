@@ -1,0 +1,133 @@
+# KAAT — Construction de l'APK Android.
+#
+# Le paquet web n'est pas publié : il vit chiffré (AES-256) sur la branche « android », et n'est
+# déchiffré que le temps de la compilation, sur le runner, avec une phrase gardée dans les secrets
+# du dépôt. Ce qui est visible ici n'est qu'un bloc illisible.
+#
+# Les runners Ubuntu portent déjà le SDK Android : rien à installer.
+#
+# Lancement : onglet Actions → « Construire KAAT pour Android » → Run workflow.
+#
+# © METSIEM Éric Gabriel – 2026
+name: Construire KAAT pour Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version de l'APK"
+        default: "1.9.0"
+      effacer:
+        description: "Effacer la branche android après la compilation"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      CLE_PAQUET: ${{ secrets.KAAT_ANDROID_CLE }}
+      CLE_SIGNATURE: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      VERSION: ${{ github.event.inputs.version || '1.9.0' }}
+    steps:
+      - name: Récupérer le paquet chiffré
+        uses: actions/checkout@v4
+        with: { ref: android, path: coffre }
+
+      - name: Déchiffrer et vérifier
+        run: |
+          if [ -z "$CLE_PAQUET" ]; then
+            echo "::error::Le secret KAAT_ANDROID_CLE est absent. Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          mkdir -p mobile
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 240000 \
+            -in coffre/android/kaat-android.tar.gz.enc -pass pass:"$CLE_PAQUET" \
+            -out paquet.tar.gz 2>/dev/null || { echo "::error::Déchiffrement impossible : phrase secrète incorrecte."; exit 1; }
+          if ! sha256sum -c <(sed 's#  .*#  paquet.tar.gz#' coffre/android/kaat-android.sha256) >/dev/null 2>&1; then
+            echo "::error::Phrase secrète incorrecte, ou paquet abîmé : l'empreinte ne correspond pas."
+            exit 1
+          fi
+          tar xzf paquet.tar.gz -C mobile
+          rm -f paquet.tar.gz
+          echo "Paquet web : $(du -sh mobile/www | cut -f1), $(find mobile/www -type f | wc -l) fichiers" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/setup-java@v4
+        with: { distribution: 'temurin', java-version: '21' }
+
+      - name: Installer les dépendances
+        working-directory: mobile
+        run: npm ci || npm install
+
+      - name: Reconstruire la couche tablette
+        working-directory: mobile
+        run: |
+          npx esbuild src/shim-android.js   --bundle --format=esm --outfile=www/android-shim.js   --minify
+          npx esbuild src/import-android.js --bundle --format=esm --outfile=www/android-import.js --minify
+          cp sw.js www/sw.js
+
+      - name: Créer le projet Android
+        working-directory: mobile
+        run: npx cap add android && npx cap sync android
+
+      - name: Déclarer KAAT comme ouvreur des fichiers .kaat
+        working-directory: mobile
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          m = p.read_text(encoding='utf-8')
+          if 'pathPattern' in m:
+              print('filtres déjà présents'); raise SystemExit
+          f = re.sub(r'<!--.*?-->', '', pathlib.Path('INTENT-FILTER.xml').read_text(encoding='utf-8'), flags=re.S).strip()
+          i = m.index('</activity>')
+          p.write_text(m[:i] + f + '\n        ' + m[i:], encoding='utf-8')
+          print('filtres d’intention posés')
+          PY
+
+      - name: Compiler l'APK d'essai (installable tel quel)
+        working-directory: mobile/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Compiler et signer l'APK de publication
+        if: env.CLE_SIGNATURE != ''
+        working-directory: mobile/android
+        env:
+          MDP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          MDP_ALIAS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$CLE_SIGNATURE" | base64 -d > kaat.jks
+          ./gradlew --no-daemon assembleRelease \
+            -Pandroid.injected.signing.store.file=$PWD/kaat.jks \
+            -Pandroid.injected.signing.store.password="$MDP" \
+            -Pandroid.injected.signing.key.alias="$ALIAS" \
+            -Pandroid.injected.signing.key.password="$MDP_ALIAS"
+          rm -f kaat.jks
+
+      - name: Rassembler les APK
+        run: |
+          mkdir -p sortie
+          for f in $(find mobile/android -name '*.apk'); do
+            case "$f" in
+              *release*) cp "$f" "sortie/KAAT-$VERSION-android.apk" ;;
+              *debug*)   cp "$f" "sortie/KAAT-$VERSION-android-essai.apk" ;;
+            esac
+          done
+          cd sortie && sha256sum *.apk | tee EMPREINTE-SHA256.txt
+          ls -lh *.apk >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Déposer les APK
+        uses: actions/upload-artifact@v4
+        with: { name: KAAT-android, path: sortie/, retention-days: 30 }
+
+      - name: Effacer la branche android
+        if: ${{ success() && github.event.inputs.effacer != 'false' }}
+        run: |
+          git -C coffre push origin --delete android
+          echo "Branche « android » effacée : le paquet chiffré ne reste pas dans le dépôt." >> "$GITHUB_STEP_SUMMARY"
