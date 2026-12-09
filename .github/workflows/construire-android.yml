@@ -87,6 +87,35 @@ jobs:
         working-directory: mobile
         run: npx cap add android && npx cap sync android
 
+      - name: Installer le serveur local des expériences
+        working-directory: mobile
+        run: |
+          # Le greffon natif sert les expériences depuis le disque. Sans lui, le WebView refuse de
+          # les afficher dans un cadre en bac à sable — et le bac à sable, on y tient.
+          dest=android/app/src/main/java/cm/kaat/livre
+          mkdir -p "$dest"
+          cp android-plugin/ServeurKaat.java "$dest/"
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('android/app/src/main/java/cm/kaat/livre/MainActivity.java')
+          m = p.read_text(encoding='utf-8')
+          if 'ServeurKaat' in m:
+              print('greffon déjà déclaré'); raise SystemExit
+          if 'onCreate' in m:
+              m = re.sub(r'(public void onCreate\([^)]*\)\s*\{)', r'\1\n        registerPlugin(ServeurKaat.class);', m, count=1)
+          else:
+              m = m.replace('public class MainActivity extends BridgeActivity {',
+                  'public class MainActivity extends BridgeActivity {\n'
+                  '    @Override\n'
+                  '    public void onCreate(android.os.Bundle etat) {\n'
+                  '        registerPlugin(ServeurKaat.class);\n'
+                  '        super.onCreate(etat);\n'
+                  '    }\n', 1)
+          p.write_text(m, encoding='utf-8')
+          print('greffon déclaré dans MainActivity')
+          PY
+          grep -n "ServeurKaat" android/app/src/main/java/cm/kaat/livre/MainActivity.java
+
       - name: Poser l'icône et l'écran de démarrage de KAAT
         working-directory: mobile
         run: |
