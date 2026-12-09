@@ -18,9 +18,9 @@ on:
         description: "Numéro de version de l'APK"
         default: "1.9.0"
       effacer:
-        description: "Effacer la branche android après la compilation"
+        description: "Effacer la branche android après la compilation (empêche de relancer)"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write
@@ -34,8 +34,20 @@ jobs:
       VERSION: ${{ github.event.inputs.version || '1.9.0' }}
     steps:
       - name: Récupérer le paquet chiffré
+        id: coffre
+        continue-on-error: true
         uses: actions/checkout@v4
         with: { ref: android, path: coffre }
+
+      - name: Y a-t-il quelque chose à compiler ?
+        if: steps.coffre.outcome != 'success'
+        run: |
+          echo "::error::La branche « android » n'existe pas : il n'y a pas de paquet web à compiler."
+          echo "## Rien à compiler" >> "$GITHUB_STEP_SUMMARY"
+          echo "La branche \`android\` est absente. Elle porte le paquet web chiffré et doit être" >> "$GITHUB_STEP_SUMMARY"
+          echo "repoussée avant de relancer. L'APK de la dernière compilation réussie reste" >> "$GITHUB_STEP_SUMMARY"
+          echo "disponible dans les versions, sous \`android-essai\`." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
 
       - name: Déchiffrer et vérifier
         run: |
