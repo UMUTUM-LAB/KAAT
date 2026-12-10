@@ -98,6 +98,35 @@ jobs:
           PY
           cd android && ./gradlew --no-daemon assembleDebug
 
+      - name: Écrire le relevé d'épreuve
+        run: |
+          cat > epreuve-emulateur.sh <<'SH'
+          set -u
+          adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          adb logcat -c
+          adb shell am start -n cm.kaat.livre/.MainActivity
+          echo "Application lancée, on laisse l'épreuve se dérouler…"
+          for i in $(seq 1 30); do
+            sleep 5
+            if adb logcat -d | grep -q "AUTOTEST fin"; then break; fi
+          done
+          echo "═══════════ RELEVÉ DE L'ÉPREUVE ═══════════"
+          adb logcat -d | grep -o "AUTOTEST [a-zéû]* = .*" | sort -u || echo "aucune ligne AUTOTEST"
+          echo "═══════════ ERREURS DU WEBVIEW ═══════════"
+          adb logcat -d | grep -iE "ERR_[A-Z_]+|net::|console.*error|Capacitor.*[Ee]rror" | tail -30 || echo "aucune"
+          echo "═══════════ JOURNAL DE L'APPLICATION ═══════════"
+          adb logcat -d | grep -iE "cm.kaat.livre|ServeurKaat|Capacitor" | tail -25 || echo "rien"
+          echo "═══════════ FIN ═══════════"
+          if adb logcat -d | grep -q "AUTOTEST cadre = chargé"; then
+            echo "RÉSULTAT : le cadre s'affiche."
+          else
+            echo "RÉSULTAT : le cadre ne s'affiche pas."
+            exit 1
+          fi
+          SH
+          sed -i 's/^          //' epreuve-emulateur.sh
+          bash -n epreuve-emulateur.sh && echo "relevé valide"
+
       - name: Autoriser la virtualisation
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
@@ -114,20 +143,4 @@ jobs:
           ram-size: 3072M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: |
-            adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
-            adb logcat -c
-            adb shell am start -n cm.kaat.livre/.MainActivity
-            echo "Application lancée, on laisse l'épreuve se dérouler…"
-            for i in $(seq 1 24); do
-              sleep 5
-              if adb logcat -d | grep -q "AUTOTEST fin"; then break; fi
-            done
-            echo "═══════════ RELEVÉ DE L'ÉPREUVE ═══════════"
-            adb logcat -d | grep -o "AUTOTEST.*" | sed 's/\\\\n.*//' | sort -u
-            echo "═══════════ ERREURS DU WEBVIEW ═══════════"
-            adb logcat -d | grep -iE "ERR_|net::|chromium.*console|Capacitor.*error" | tail -40 || echo "aucune"
-            echo "═══════════ FIN ═══════════"
-            adb logcat -d | grep -q "AUTOTEST cadre = chargé" \
-              && echo "RÉSULTAT : le cadre s'affiche." \
-              || { echo "RÉSULTAT : le cadre ne s'affiche pas."; exit 1; }
+          script: bash epreuve-emulateur.sh
