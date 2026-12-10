@@ -1,0 +1,133 @@
+# KAAT — Éprouver l'application Android sur un vrai appareil.
+#
+# Un émulateur Android démarre dans la compilation, installe une version d'essai de l'APK et
+# relève ce qui se passe réellement : le serveur local des expériences, la politique réseau
+# d'Android, l'affichage dans un cadre en bac à sable, la vignette.
+#
+# C'est ce qu'aucun navigateur ne peut montrer — et ce qui a coûté plusieurs allers-retours.
+# L'APK d'essai n'est jamais publié : il porte une épreuve automatique que la version livrée n'a pas.
+#
+# © METSIEM Éric Gabriel – 2026
+name: Éprouver KAAT sur Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      api:
+        description: "Version d'Android à éprouver"
+        default: "33"
+
+permissions:
+  contents: read
+
+jobs:
+  epreuve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLE_PAQUET: ${{ secrets.KAAT_ANDROID_CLE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: android, path: coffre }
+
+      - name: Déchiffrer le paquet web
+        run: |
+          mkdir -p mobile
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 240000 \
+            -in coffre/android/kaat-android.tar.gz.enc -pass pass:"$CLE_PAQUET" -out paquet.tar.gz
+          sha256sum -c <(sed 's#  .*#  paquet.tar.gz#' coffre/android/kaat-android.sha256)
+          tar xzf paquet.tar.gz -C mobile && rm -f paquet.tar.gz
+
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/setup-java@v4
+        with: { distribution: 'temurin', java-version: '21' }
+
+      - name: Préparer la version d'essai
+        working-directory: mobile
+        run: |
+          npm ci || npm install
+          npx esbuild src/shim-android.js   --bundle --format=esm --outfile=www/android-shim.js
+          npx esbuild src/import-android.js --bundle --format=esm --outfile=www/android-import.js
+          cp sw.js www/sw.js
+          # L'épreuve automatique et son paquet, ajoutés à cette version seulement
+          cp src/autotest.js www/autotest.js
+          curl -sL -o www/epreuve.kaat \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/experiences/chi-sup-arome-banane.kaat"
+          ls -l www/epreuve.kaat
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('www/index.html')
+          h = p.read_text(encoding='utf-8')
+          h = h.replace('<script type="module" src="js/app.js">',
+                        '<script type="module" src="autotest.js"></script>\n  <script type="module" src="js/app.js">', 1)
+          p.write_text(h, encoding='utf-8')
+          print('épreuve automatique injectée')
+          PY
+
+      - name: Construire le projet Android
+        working-directory: mobile
+        run: |
+          npx cap add android && npx cap sync android
+          dest=android/app/src/main/java/cm/kaat/livre
+          mkdir -p "$dest" && cp android-plugin/ServeurKaat.java "$dest/"
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('android/app/src/main/java/cm/kaat/livre/MainActivity.java')
+          m = p.read_text(encoding='utf-8')
+          if 'ServeurKaat' not in m:
+              if 'onCreate' in m:
+                  m = re.sub(r'(public void onCreate\([^)]*\)\s*\{)', r'\1\n        registerPlugin(ServeurKaat.class);', m, count=1)
+              else:
+                  m = m.replace('public class MainActivity extends BridgeActivity {',
+                      'public class MainActivity extends BridgeActivity {\n'
+                      '    @Override\n    public void onCreate(android.os.Bundle etat) {\n'
+                      '        registerPlugin(ServeurKaat.class);\n        super.onCreate(etat);\n    }\n', 1)
+              p.write_text(m, encoding='utf-8')
+          PY
+          mkdir -p android/app/src/main/res/xml
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n  <domain-config cleartextTrafficPermitted="true">\n    <domain includeSubdomains="false">127.0.0.1</domain>\n    <domain includeSubdomains="false">localhost</domain>\n  </domain-config>\n  <base-config cleartextTrafficPermitted="false" />\n</network-security-config>\n' > android/app/src/main/res/xml/kaat_reseau.xml
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          m = p.read_text(encoding='utf-8')
+          m = re.sub(r'\s*android:networkSecurityConfig="[^"]*"', '', m)
+          m = re.sub(r'(<application\b)', r'\1\n        android:networkSecurityConfig="@xml/kaat_reseau"', m, count=1)
+          p.write_text(m, encoding='utf-8')
+          PY
+          cd android && ./gradlew --no-daemon assembleDebug
+
+      - name: Autoriser la virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Lancer l'émulateur et relever l'épreuve
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ github.event.inputs.api || '33' }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_c
+          ram-size: 3072M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell am start -n cm.kaat.livre/.MainActivity
+            echo "Application lancée, on laisse l'épreuve se dérouler…"
+            for i in $(seq 1 24); do
+              sleep 5
+              if adb logcat -d | grep -q "AUTOTEST fin"; then break; fi
+            done
+            echo "═══════════ RELEVÉ DE L'ÉPREUVE ═══════════"
+            adb logcat -d | grep -o "AUTOTEST.*" | sed 's/\\\\n.*//' | sort -u
+            echo "═══════════ ERREURS DU WEBVIEW ═══════════"
+            adb logcat -d | grep -iE "ERR_|net::|chromium.*console|Capacitor.*error" | tail -40 || echo "aucune"
+            echo "═══════════ FIN ═══════════"
+            adb logcat -d | grep -q "AUTOTEST cadre = chargé" \
+              && echo "RÉSULTAT : le cadre s'affiche." \
+              || { echo "RÉSULTAT : le cadre ne s'affiche pas."; exit 1; }
