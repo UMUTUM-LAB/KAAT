@@ -178,7 +178,15 @@ jobs:
 
       - name: Compiler l'APK d'essai (installable tel quel)
         working-directory: mobile/android
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          # Maven Central renvoie parfois « 429 Too Many Requests » : on réessaie.
+          for essai in 1 2 3 4; do
+            if ./gradlew --no-daemon assembleDebug; then exit 0; fi
+            echo "::warning::Compilation en échec (essai $essai) — nouvelle tentative dans 45 s"
+            sleep 45
+          done
+          echo "::error::La compilation a échoué quatre fois de suite."
+          exit 1
 
       - name: Compiler et signer l'APK de publication
         if: env.CLE_SIGNATURE != ''
@@ -189,11 +197,11 @@ jobs:
           MDP_ALIAS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           echo "$CLE_SIGNATURE" | base64 -d > kaat.jks
-          ./gradlew --no-daemon assembleRelease \
+          for essai in 1 2 3; do ./gradlew --no-daemon assembleRelease \
             -Pandroid.injected.signing.store.file=$PWD/kaat.jks \
             -Pandroid.injected.signing.store.password="$MDP" \
             -Pandroid.injected.signing.key.alias="$ALIAS" \
-            -Pandroid.injected.signing.key.password="$MDP_ALIAS"
+            -Pandroid.injected.signing.key.password="$MDP_ALIAS" && break || sleep 45; done
           rm -f kaat.jks
 
       - name: Rassembler les APK
