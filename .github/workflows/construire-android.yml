@@ -33,6 +33,13 @@ jobs:
       CLE_SIGNATURE: ${{ secrets.ANDROID_KEYSTORE_B64 }}
       VERSION: ${{ github.event.inputs.version || '1.9.0' }}
     steps:
+      - name: Récupérer les icônes du dépôt
+        uses: actions/checkout@v4
+        with:
+          path: depot
+          sparse-checkout: .github/icones
+          sparse-checkout-cone-mode: false
+
       - name: Récupérer le paquet chiffré
         id: coffre
         continue-on-error: true
@@ -145,8 +152,12 @@ jobs:
       - name: Poser l'icône et l'écran de démarrage de KAAT
         working-directory: mobile
         run: |
+          # L'icône vient du dépôt, pas du paquet : logo plein cadre, sans fond sombre.
+          cp -v "$GITHUB_WORKSPACE/depot/.github/icones/icon.png" assets/icon.png
+          cp -v "$GITHUB_WORKSPACE/depot/.github/icones/icon-foreground.png" assets/icon-foreground.png
+          cp -v "$GITHUB_WORKSPACE/depot/.github/icones/icon-background.png" assets/icon-background.png
           npx @capacitor/assets generate --android \
-            --iconBackgroundColor '#1d1410' --iconBackgroundColorDark '#1d1410' \
+            --iconBackgroundColor '#b5441b' --iconBackgroundColorDark '#b5441b' \
             --splashBackgroundColor '#f6efe2' --splashBackgroundColorDark '#1d1410'
           echo "Icônes posées : $(find android/app/src/main/res -name 'ic_launcher*' | wc -l) fichiers" >> "$GITHUB_STEP_SUMMARY"
 
@@ -194,6 +205,12 @@ jobs:
               *debug*)   cp "$f" "sortie/KAAT-$VERSION-android-essai.apk" ;;
             esac
           done
+          # un nom de fichier qui ne bouge jamais : le lien de la page reste valable
+          if [ -f "sortie/KAAT-$VERSION-android.apk" ]; then
+            cp "sortie/KAAT-$VERSION-android.apk" sortie/KAAT-android.apk
+          else
+            cp "sortie/KAAT-$VERSION-android-essai.apk" sortie/KAAT-android.apk
+          fi
           cd sortie && sha256sum *.apk | tee EMPREINTE-SHA256.txt
           ls -lh *.apk >> "$GITHUB_STEP_SUMMARY"
 
@@ -204,23 +221,31 @@ jobs:
       - name: Publier l'APK en version téléchargeable
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-essai
+          tag_name: android
           target_commitish: main
-          name: KAAT pour Android — essai
-          prerelease: true
+          name: KAAT pour Android
+          prerelease: false
           files: sortie/*
           body: |
-            KAAT pour tablette Android — **version d'essai**.
+            **KAAT pour tablette Android** — le laboratoire de sciences, hors ligne.
 
-            Installation : téléchargez l'APK, ouvrez-le, autorisez l'installation depuis cette
-            source. Les expériences s'ajoutent ensuite en fichiers `.kaat`, par partage ou par
-            clé USB.
+            Téléchargez `KAAT-android.apk` : ce nom ne change jamais, c'est toujours
+            la dernière version. Le mode d'emploi complet est sur
+            https://umutum-lab.github.io/KAAT/tablette.html
 
-            Cette version est signée avec une clé d'essai : elle s'installe parfaitement, mais
-            une version future signée autrement ne pourra pas se poser par-dessus — il faudra
-            désinstaller puis réinstaller. Le Grand Livre n'y figure pas encore.
+            Ce que contient l'application :
 
-            Vérifiez le fichier téléchargé avec EMPREINTE-SHA256.txt.
+            - les expériences embarquées, et toutes les autres à ajouter en fichiers `.kaat` ;
+            - **Le Grand Livre du savoir** : les articles sur les savoirs d'Afrique ;
+            - le téléchargement des expériences depuis l'application, par niveau ;
+            - l'ouverture directe d'un fichier `.kaat` reçu par WhatsApp, Bluetooth ou clé USB.
+
+            Rien ne sort de la tablette : pas de compte, pas de publicité, pas de suivi.
+            Internet ne sert qu'à télécharger de nouvelles expériences, et reste facultatif.
+
+            Vérifiez le fichier téléchargé avec `EMPREINTE-SHA256.txt`.
+
+            © METSIEM Éric Gabriel — 2026
 
       - name: Effacer la branche android
         if: ${{ success() && github.event.inputs.effacer != 'false' }}
